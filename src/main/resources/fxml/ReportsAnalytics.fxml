@@ -1,0 +1,77 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.scene.chart.*?>
+<?import javafx.scene.control.*?>
+<?import javafx.scene.layout.*?>
+<?import javafx.geometry.*?>
+
+<AnchorPane xmlns:fx="http://javafx.com/fxml"
+            fx:controller="org.equipment.controllers.ReportsAnalyticsScreenController"
+            prefWidth="1340" prefHeight="830"
+            style="-fx-background-color: #f8fafc;">
+
+    <VBox spacing="20" alignment="TOP_CENTER" AnchorPane.topAnchor="0.0"
+          AnchorPane.bottomAnchor="0.0" AnchorPane.leftAnchor="0.0" AnchorPane.rightAnchor="0.0">
+
+        <!-- PAGE HEADING -->
+        <Label text="Reports and Analytics"
+               style="-fx-font-size: 22px; -fx-font-weight: bold; -fx-text-fill: #1e293b;">
+            <VBox.margin>
+                <Insets top="50" right="0" bottom="0" left="0"/>
+            </VBox.margin>
+        </Label>
+
+        <!-- FILTER + EXPORT SECTION -->
+        <HBox spacing="10" alignment="CENTER_LEFT" style="-fx-padding: 40 20;">
+            <Label text="From:" />
+            <DatePicker fx:id="fromDatePicker" />
+
+            <Label text="To:" />
+            <DatePicker fx:id="toDatePicker" />
+
+            <Label text="Status:" />
+            <ComboBox fx:id="statusCombo" promptText="Select Status" />
+
+            <Label text="Urgency:" />
+            <ComboBox fx:id="urgencyCombo" promptText="Select Urgency" />
+
+            <Button text="Apply Filters" fx:id="applyFilterBtn"
+                    style="-fx-background-color: #0ea5e9; -fx-text-fill: white; -fx-font-weight: bold; -fx-background-radius: 8;" />
+            <Button text="Reset Filters" fx:id="resetFilterBtn"
+                    style="-fx-background-color: #94a3b8; -fx-text-fill: white; -fx-background-radius: 8;" />
+            <Button text="Export PDF" fx:id="exportPdfBtn"
+                    style="-fx-background-color: #16a34a; -fx-text-fill: white; -fx-background-radius: 8;" />
+            <Button text="Export Excel" fx:id="exportExcelBtn"
+                    style="-fx-background-color: #f59e0b; -fx-text-fill: white; -fx-background-radius: 8;" />
+        </HBox>
+
+        <!-- CHART SELECTION -->
+        <HBox spacing="10" style="-fx-padding: 20 0 20 65;">
+            <Label text="Select Chart:" style="-fx-font-size: 14px; -fx-font-weight: bold;"/>
+            <ComboBox fx:id="chartSelectionCombo" prefWidth="250"/>
+        </HBox>
+
+        <!-- TOP CHARTS SECTION -->
+        <HBox spacing="20" alignment="CENTER" style="-fx-padding: 0 30 20 30;">
+            <!-- Dynamic Chart Container (new fx:id added) -->
+            <VBox fx:id="dynamicChartContainer" alignment="TOP_CENTER" spacing="8">
+                <Label fx:id="dynamicChartLabel"
+                       text="Complaints per Department"
+                       style="-fx-font-size: 16px; -fx-font-weight: bold; -fx-text-fill: #1e293b;"/>
+                <!-- Default Chart -->
+                <BarChart fx:id="dynamicChart" prefWidth="640" prefHeight="280">
+                    <xAxis><CategoryAxis label="Departments"/></xAxis>
+                    <yAxis><NumberAxis label="No. of Complaints"/></yAxis>
+                </BarChart>
+            </VBox>
+
+            <!-- Complaint Status Distribution (Pie Chart) -->
+            <VBox alignment="TOP_CENTER" spacing="8">
+                <Label text="Complaint Status Distribution"
+                       style="-fx-font-size: 16px; -fx-font-weight: bold; -fx-text-fill: #1e293b;"/>
+                <PieChart fx:id="pieChartStatus" prefWidth="640" prefHeight="280"/>
+            </VBox>
+        </HBox>
+
+    </VBox>
+</AnchorPane>

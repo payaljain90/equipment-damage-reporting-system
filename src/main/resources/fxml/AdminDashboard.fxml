@@ -1,0 +1,108 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.scene.control.Button?>
+<?import javafx.scene.control.Label?>
+<?import javafx.scene.control.Separator?>
+<?import javafx.scene.control.TableColumn?>
+<?import javafx.scene.control.TableView?>
+<?import javafx.scene.layout.BorderPane?>
+<?import javafx.scene.layout.HBox?>
+<?import javafx.scene.layout.StackPane?>
+<?import javafx.scene.layout.VBox?>
+<?import javafx.scene.shape.Circle?>
+
+<BorderPane prefHeight="900" prefWidth="1600" style="-fx-background-color: #f3f4f6;" xmlns="http://javafx.com/javafx/23.0.1" xmlns:fx="http://javafx.com/fxml/1" 
+fx:controller="org.equipment.controllers.AdminDashboardScreenController">
+
+    <!-- ================= LEFT SIDEBAR ================= -->
+    <left>
+        <VBox alignment="TOP_CENTER" prefWidth="260" spacing="20" style="-fx-background-color: #1e293b; -fx-padding: 25; -fx-border-width: 0 1 0 0; -fx-border-color: #334155;">
+            
+            <!-- Profile Avatar -->
+            <StackPane alignment="CENTER">
+                <Circle fx:id="avatarCircle" fill="#3b82f6" radius="40" style="-fx-effect: dropshadow(gaussian, rgba(0,0,0,0.3), 8,0,0,2);" />
+                <Label fx:id="initialsLabel" style="-fx-font-size:24px; -fx-font-weight:bold; -fx-text-fill:white;" text="AD" />
+            </StackPane>
+
+            <Label fx:id="welcomeLabel" style="-fx-font-size: 16px; -fx-font-weight: bold;" text="Welcome, Admin" textFill="white" />
+            <Separator style="-fx-background-color: #94a3b8;" />
+
+            <!-- Sidebar Buttons -->
+            <VBox alignment="CENTER_LEFT" spacing="8">
+                <Button fx:id="dashboardBtn" onAction="#handleDashboardClick" style="-fx-background-color: transparent; -fx-text-fill: #e2e8f0; -fx-font-size: 14px; -fx-pref-width: 220; -fx-alignment: CENTER_LEFT; -fx-padding: 10 0 10 15; -fx-cursor: hand; -fx-background-radius: 8;" text="🏠  Dashboard" />
+                <Button fx:id="registerComplaintBtn" onAction="#handleRegisterComplaintClick" style="-fx-background-color: transparent; -fx-text-fill: #e2e8f0; -fx-font-size: 14px; -fx-pref-width: 220; -fx-alignment: CENTER_LEFT; -fx-padding: 10 0 10 15; -fx-cursor: hand; -fx-background-radius: 8;" text="📝  Register Complaint" />
+                <Button fx:id="myComplaintsBtn" onAction="#handleMyComplaintsClick" style="-fx-background-color: transparent; -fx-text-fill: #e2e8f0; -fx-font-size: 14px; -fx-pref-width: 220; -fx-alignment: CENTER_LEFT; -fx-padding: 10 0 10 15; -fx-cursor: hand; -fx-background-radius: 8;" text="📋  My Complaints" />
+                <Button fx:id="complaintManagementBtn" onAction="#handleComplaintManagementClick" style="-fx-background-color: transparent; -fx-text-fill: #e2e8f0; -fx-font-size: 14px; -fx-pref-width: 220; -fx-alignment: CENTER_LEFT; -fx-padding: 10 0 10 15; -fx-cursor: hand; -fx-background-radius: 8;" text="⚙️  Complaint Management" />
+                <Button fx:id="equipmentMgmtBtn" onAction="#handleEquipmentMgmtClick" style="-fx-background-color: transparent; -fx-text-fill: #e2e8f0; -fx-font-size: 14px; -fx-pref-width: 220; -fx-alignment: CENTER_LEFT; -fx-padding: 10 0 10 15; -fx-cursor: hand; -fx-background-radius: 8;" text="🧰  Equipment Management" />
+                <Button fx:id="locationMgmtBtn" onAction="#handleLocationMgmtClick" style="-fx-background-color: transparent; -fx-text-fill: #e2e8f0; -fx-font-size: 14px; -fx-pref-width: 220; -fx-alignment: CENTER_LEFT; -fx-padding: 10 0 10 15; -fx-cursor: hand; -fx-background-radius: 8;" text="🏢  Location Management" />
+                <Button fx:id="reportsBtn" onAction="#handleReportsClick" style="-fx-background-color: transparent; -fx-text-fill: #e2e8f0; -fx-font-size: 14px; -fx-pref-width: 220; -fx-alignment: CENTER_LEFT; -fx-padding: 10 0 10 15; -fx-cursor: hand; -fx-background-radius: 8;" text="📈  Reports &amp; Analytics" />
+                <Button fx:id="profileBtn" onAction="#handleProfileClick" style="-fx-background-color: transparent; -fx-text-fill: #e2e8f0; -fx-font-size: 14px; -fx-pref-width: 220; -fx-alignment: CENTER_LEFT; -fx-padding: 10 0 10 15; -fx-cursor: hand; -fx-background-radius: 8;" text="👤  Profile" />
+                <Button fx:id="aboutBtn" onAction="#handleAboutClick" style="-fx-background-color: transparent; -fx-text-fill: #e2e8f0; -fx-font-size: 14px; -fx-pref-width: 220; -fx-alignment: CENTER_LEFT; -fx-padding: 10 0 10 15; -fx-cursor: hand; -fx-background-radius: 8;" text="ℹ️  About" />
+            </VBox>
+
+            <VBox alignment="BOTTOM_CENTER" spacing="10" VBox.vgrow="ALWAYS">
+                <Button fx:id="logoutBtn" onAction="#handleLogoutClick" style="-fx-background-color: #ef4444; -fx-text-fill: white; -fx-font-size: 14px; -fx-background-radius: 8; -fx-pref-width: 220; -fx-cursor: hand;" text="🚪  Logout" />
+            </VBox>
+        </VBox>
+    </left>
+
+    <!-- ================= TOP HEADER ================= -->
+    <top>
+        <HBox alignment="CENTER_LEFT" prefHeight="70" spacing="15" style="-fx-background-color: #1e293b; -fx-padding: 0 30;">
+            <Label style="-fx-font-size: 22px; -fx-font-weight: bold; -fx-text-fill: white;" text="🛠️ Admin Dashboard - Equipment Damage Reporting System" />
+        </HBox>
+    </top>
+
+    <!-- ================= CENTER CONTENT AREA ================= -->
+    <!-- ================= CENTER CONTENT AREA ================= -->
+<center>
+    <VBox fx:id="contentArea" alignment="TOP_CENTER" spacing="45" style="-fx-padding: 70 40 40 40;">
+        
+        <!-- ===== Dashboard Cards Row ===== -->
+        <HBox alignment="CENTER" spacing="25">
+            
+            <VBox alignment="CENTER" spacing="10" style="-fx-background-color:#fbbf24; -fx-padding:25; -fx-background-radius:12; -fx-pref-width:220;">
+                <Label style="-fx-font-size:18px; -fx-text-fill:white;" text="⏳ Pending" />
+                <Label fx:id="pendingCount" style="-fx-font-size:32px; -fx-font-weight:bold; -fx-text-fill:white;" text="0" />
+            </VBox>
+
+            <VBox alignment="CENTER" spacing="10" style="-fx-background-color:#3b82f6; -fx-padding:25; -fx-background-radius:12; -fx-pref-width:220;">
+                <Label style="-fx-font-size:18px; -fx-text-fill:white;" text="🔄 In Progress" />
+                <Label fx:id="progressCount" style="-fx-font-size:32px; -fx-font-weight:bold; -fx-text-fill:white;" text="0" />
+            </VBox>
+
+            <VBox alignment="CENTER" spacing="10" style="-fx-background-color:#8b5cf6; -fx-padding:25; -fx-background-radius:12; -fx-pref-width:220;">
+                <Label style="-fx-font-size:18px; -fx-text-fill:white;" text="📝 Awaiting Approval" />
+                <Label fx:id="awaitingCount" style="-fx-font-size:32px; -fx-font-weight:bold; -fx-text-fill:white;" text="0" />
+            </VBox>
+
+            <VBox alignment="CENTER" spacing="10" style="-fx-background-color:#22c55e; -fx-padding:25; -fx-background-radius:12; -fx-pref-width:220;">
+                <Label style="-fx-font-size:18px; -fx-text-fill:white;" text="✅ Resolved" />
+                <Label fx:id="resolvedCount" style="-fx-font-size:32px; -fx-font-weight:bold; -fx-text-fill:white;" text="0" />
+            </VBox>
+
+            <VBox alignment="CENTER" spacing="10" style="-fx-background-color:#64748b; -fx-padding:25; -fx-background-radius:12; -fx-pref-width:220;">
+                <Label style="-fx-font-size:18px; -fx-text-fill:white;" text="📊 Total Complaints" />
+                <Label fx:id="totalCount" style="-fx-font-size:32px; -fx-font-weight:bold; -fx-text-fill:white;" text="0" />
+            </VBox>
+        </HBox>
+
+        <!-- ===== Recent Complaints Table ===== -->
+        <VBox alignment="TOP_CENTER" spacing="10" style="-fx-pref-width:1500;">
+            <Label style="-fx-font-size:20px; -fx-font-weight:bold; -fx-text-fill:#1e293b;" text="🆕 Recent Complaints" />
+            <TableView fx:id="complaintsTable" prefHeight="480" prefWidth="1500" style="-fx-background-radius:12; -fx-effect: dropshadow(gaussian, rgba(0,0,0,0.05), 10,0,0,2); -fx-font-size:14px;">
+                <columns>
+                    <TableColumn fx:id="complaintCodeCol" prefWidth="150" text="Complaint ID" />
+                    <TableColumn fx:id="equipmentNameCol" prefWidth="180" text="Equipment Type" />
+                    <TableColumn fx:id="locationCol" prefWidth="180" text="Location" />
+                    <TableColumn fx:id="descriptionCol" prefWidth="320" text="Description" />
+                    <TableColumn fx:id="statusCol" prefWidth="140" text="Status" />
+                    <TableColumn fx:id="urgencyCol" prefWidth="120" text="Urgency" />
+                    <TableColumn fx:id="studentCol" prefWidth="180" text="Reported By" />
+                </columns>
+            </TableView>
+        </VBox>
+    </VBox>
+</center>
+
+</BorderPane>

@@ -1,0 +1,78 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.geometry.Insets?>
+<?import javafx.scene.control.Label?>
+<?import javafx.scene.control.ScrollPane?>
+<?import javafx.scene.effect.DropShadow?>
+<?import javafx.scene.layout.HBox?>
+<?import javafx.scene.layout.VBox?>
+
+<ScrollPane fitToHeight="true" fitToWidth="true" style="-fx-background-color: #f3f4f6;" xmlns="http://javafx.com/javafx/23.0.1"
+ xmlns:fx="http://javafx.com/fxml/1">
+
+    <content>
+        <VBox alignment="CENTER" prefHeight="740" prefWidth="900" spacing="40">
+            <padding>
+                <Insets bottom="40" left="40" right="40" top="40" />
+            </padding>
+
+            <!-- Project Description Card -->
+            <VBox maxWidth="774" prefHeight="502.0" prefWidth="774" spacing="30" style="-fx-background-color:white; -fx-background-radius:20; -fx-border-radius:20;">
+                <padding>
+                    <Insets bottom="30" left="30" right="30" top="30" />
+                </padding>
+                <effect>
+                    <DropShadow color="#94a3b8" offsetX="0" offsetY="8" radius="15" />
+                </effect>
+
+                <!-- Project Title -->
+                <Label style="-fx-font-size:28px; -fx-font-weight:bold; -fx-text-fill:#1e293b;" text="Equipment Management System" textFill="#1e293b" />
+
+                <!-- Project Description -->
+                <Label maxWidth="700" style="-fx-font-size:16px; -fx-text-fill:#475569;" text="A modern system to report, track, and manage damaged equipment efficiently. Enables timely maintenance and ensures accountability." wrapText="true" />
+
+                <!-- Features Cards -->
+                <HBox alignment="CENTER" spacing="20">
+                    <VBox.margin>
+                        <Insets top="25" />
+                    </VBox.margin>
+
+                    <!-- Feature 1 -->
+                    <VBox alignment="TOP_CENTER" prefWidth="200" spacing="10" style="-fx-background-color:#1e293b; -fx-background-radius:15;">
+                        <padding>
+                            <Insets bottom="15" left="15" right="15" top="15" />
+                        </padding>
+                        <Label style="-fx-font-size:36px; -fx-text-fill:white;" text="📝" />
+                        <Label style="-fx-font-size:16px; -fx-font-weight:bold; -fx-text-fill:white;" text="Report Equipment" />
+                        <Label maxWidth="170" style="-fx-font-size:14px; -fx-text-fill:#e2e8f0;" text="Quickly report damaged equipment with all necessary details." wrapText="true" />
+                    </VBox>
+
+                    <!-- Feature 2 -->
+                    <VBox alignment="TOP_CENTER" prefWidth="200" spacing="10" style="-fx-background-color:#1e293b; -fx-background-radius:15;">
+                        <padding>
+                            <Insets bottom="15" left="15" right="15" top="15" />
+                        </padding>
+                        <Label style="-fx-font-size:36px; -fx-text-fill:white;" text="📊" />
+                        <Label style="-fx-font-size:16px; -fx-font-weight:bold; -fx-text-fill:white;" text="Track Status" />
+                        <Label maxWidth="170" style="-fx-font-size:14px; -fx-text-fill:#e2e8f0;" text="Monitor the progress of complaints in real-time." wrapText="true" />
+                    </VBox>
+
+                    <!-- Feature 3 -->
+                    <VBox alignment="TOP_CENTER" prefWidth="200" spacing="10" style="-fx-background-color:#1e293b; -fx-background-radius:15;">
+                        <padding>
+                            <Insets bottom="15" left="15" right="15" top="15" />
+                        </padding>
+                        <Label style="-fx-font-size:36px; -fx-text-fill:white;" text="🔧" />
+                        <Label style="-fx-font-size:16px; -fx-font-weight:bold; -fx-text-fill:white;" text="Assign Maintenance" />
+                        <Label maxWidth="170" style="-fx-font-size:14px; -fx-text-fill:#e2e8f0;" text="Admins can assign complaints to staff for resolution." wrapText="true" />
+                    </VBox>
+
+                </HBox>
+            </VBox>
+
+            <!-- Footer / Copyright -->
+            <Label style="-fx-font-size:12px; -fx-text-fill:#334155;" text="© 2025 Equipment Management System" />
+
+        </VBox>
+    </content>
+</ScrollPane>

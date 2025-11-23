@@ -1,0 +1,112 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.geometry.Insets?>
+<?import javafx.scene.control.*?>
+<?import javafx.scene.layout.*?>
+<?import javafx.scene.shape.*?>
+<?import javafx.scene.text.*?>
+
+<AnchorPane xmlns:fx="http://javafx.com/fxml/1"
+            xmlns="http://javafx.com/javafx/8.0.221"
+            fx:controller="org.equipment.controllers.ProfileScreenController"
+            prefWidth="1340" prefHeight="830"
+            style="-fx-background-color:#f8fafc; -fx-padding:10;">
+
+    <!-- Centered Content -->
+    <VBox spacing="40" alignment="CENTER"
+          AnchorPane.topAnchor="0" AnchorPane.bottomAnchor="0"
+          AnchorPane.leftAnchor="0" AnchorPane.rightAnchor="0">
+
+        <!-- Title -->
+        <Label text="My Profile"
+               style="-fx-font-size:30px; -fx-font-weight:bold; -fx-text-fill:#1e293b;" />
+
+        <!-- HBox for side-by-side cards -->
+        <HBox spacing="40" alignment="CENTER">
+
+            <!-- Profile Info Card -->
+            <VBox spacing="25" alignment="CENTER"
+                  prefWidth="550"
+                  style="-fx-background-color:white; -fx-background-radius:16;
+                         -fx-padding:40 50 40 50; -fx-effect:dropshadow(gaussian, #00000033, 10,0,0,6);">
+
+                <!-- Profile Picture -->
+                <StackPane alignment="CENTER" style="-fx-padding:10 0 20 0;">
+                    <Circle radius="50" fill="#cbd5e1" stroke="#94a3b8" strokeWidth="2"/>
+                    <Label fx:id="initialsLabel" text="PJ"
+                           style="-fx-font-size:26px; -fx-font-weight:bold; -fx-text-fill:#1e293b;"/>
+                </StackPane>
+
+                <!-- Profile Details -->
+                <GridPane hgap="30" vgap="18" alignment="CENTER">
+
+                    <Label text="Name:" GridPane.rowIndex="0" GridPane.columnIndex="0"
+                           style="-fx-font-size:14px; -fx-text-fill:#1e293b;"/>
+                    <TextField fx:id="nameField" prefWidth="200" editable="false"
+                               style="-fx-opacity: 0.8;" GridPane.rowIndex="0" GridPane.columnIndex="1"/>
+
+                    <Label text="Username:" GridPane.rowIndex="1" GridPane.columnIndex="0"
+                           style="-fx-font-size:14px; -fx-text-fill:#1e293b;"/>
+                    <TextField fx:id="usernameField" prefWidth="200" editable="false"
+                               style="-fx-opacity: 0.8;" GridPane.rowIndex="1" GridPane.columnIndex="1"/>
+
+                    <Label text="Department:" GridPane.rowIndex="2" GridPane.columnIndex="0"
+                           style="-fx-font-size:14px; -fx-text-fill:#1e293b;"/>
+                    <TextField fx:id="departmentField" prefWidth="200" editable="false"
+                               style="-fx-opacity: 0.8;" GridPane.rowIndex="2" GridPane.columnIndex="1"/>
+
+                    <Label text="Email:" GridPane.rowIndex="3" GridPane.columnIndex="0"
+                           style="-fx-font-size:14px; -fx-text-fill:#1e293b;"/>
+                    <TextField fx:id="emailField" prefWidth="200"
+                               promptText="Enter Email"
+                               GridPane.rowIndex="3" GridPane.columnIndex="1"/>
+
+                    <Label text="Contact:" GridPane.rowIndex="4" GridPane.columnIndex="0"
+                           style="-fx-font-size:14px; -fx-text-fill:#1e293b;"/>
+                    <TextField fx:id="contactField" prefWidth="200"
+                               promptText="Enter Contact"
+                               GridPane.rowIndex="4" GridPane.columnIndex="1"/>
+                </GridPane>
+
+                <Button text="Update Info" fx:id="updateInfoBtn" onAction="#handleUpdateInfo"
+                        style="-fx-background-color:#3b82f6; -fx-text-fill:white;
+                               -fx-background-radius:10; -fx-font-weight:bold; -fx-padding:8 30;"/>
+            </VBox>
+
+            <!-- Password Update Card -->
+            <VBox spacing="25" alignment="CENTER"
+                  prefWidth="550"
+                  style="-fx-background-color:white; -fx-background-radius:16;
+                         -fx-padding:40 50 40 50; -fx-effect:dropshadow(gaussian, #00000033, 10,0,0,6);">
+
+                <Label text="Change Password"
+                       style="-fx-font-size:22px; -fx-font-weight:bold; -fx-text-fill:#1e293b;"/>
+
+                <GridPane hgap="30" vgap="18" alignment="CENTER">
+
+                    <Label text="Old Password:" GridPane.rowIndex="0" GridPane.columnIndex="0"
+                           style="-fx-font-size:14px; -fx-text-fill:#1e293b;"/>
+                    <PasswordField fx:id="oldPasswordField" prefWidth="200"
+                                   promptText="Enter Old Password"
+                                   GridPane.rowIndex="0" GridPane.columnIndex="1"/>
+
+                    <Label text="New Password:" GridPane.rowIndex="1" GridPane.columnIndex="0"
+                           style="-fx-font-size:14px; -fx-text-fill:#1e293b;"/>
+                    <PasswordField fx:id="newPasswordField" prefWidth="200"
+                                   promptText="Enter New Password"
+                                   GridPane.rowIndex="1" GridPane.columnIndex="1"/>
+
+                    <Label text="Confirm Password:" GridPane.rowIndex="2" GridPane.columnIndex="0"
+                           style="-fx-font-size:14px; -fx-text-fill:#1e293b;"/>
+                    <PasswordField fx:id="confirmPasswordField" prefWidth="200"
+                                   promptText="Confirm Password"
+                                   GridPane.rowIndex="2" GridPane.columnIndex="1"/>
+                </GridPane>
+
+                <Button text="Update Password" fx:id="updatePasswordBtn" onAction="#handleUpdatePassword"
+                        style="-fx-background-color:#22c55e; -fx-text-fill:white;
+                               -fx-background-radius:10; -fx-font-weight:bold; -fx-padding:8 30;"/>
+            </VBox>
+        </HBox>
+    </VBox>
+</AnchorPane>

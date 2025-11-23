@@ -1,0 +1,105 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.scene.control.Label?>
+<?import javafx.scene.control.ScrollPane?>
+<?import javafx.scene.layout.BorderPane?>
+<?import javafx.scene.layout.HBox?>
+<?import javafx.scene.layout.StackPane?>
+<?import javafx.scene.layout.VBox?>
+
+<BorderPane prefHeight="720" prefWidth="1150" 
+            style="-fx-background-color: #f3f4f6; -fx-padding: 30;" 
+            xmlns="http://javafx.com/javafx/23.0.1" 
+            xmlns:fx="http://javafx.com/fxml/1" 
+            fx:controller="org.equipment.controllers.LocationManagementScreenController">
+
+    <!-- ======== HEADER ======== -->
+    <top>
+        <HBox alignment="CENTER" prefHeight="70">
+            <Label text="🏢 Location Management"
+                   style="-fx-font-size: 26px; -fx-font-weight: bold; -fx-text-fill: #1e293b;" />
+        </HBox>
+    </top>
+
+    <!-- ======== MAIN CONTENT (SCROLLABLE) ======== -->
+    <center>
+        <ScrollPane fitToWidth="true" fitToHeight="false" 
+                    style="-fx-background-color: transparent;" 
+                    pannable="true" hbarPolicy="NEVER" vbarPolicy="AS_NEEDED">
+            <VBox alignment="TOP_CENTER" spacing="35" style="-fx-padding: 50 0 50 0;">
+
+                <!-- === Row 1 === -->
+                <HBox alignment="CENTER" spacing="35">
+
+                    <!-- 📋 View All Locations Card onMouseClicked="#handleViewAllLocations" -->
+                    <StackPane fx:id="viewAllLocationsCard"
+                               
+                               style="-fx-background-color: white; -fx-background-radius: 16;
+                                      -fx-cursor: hand;
+                                      -fx-pref-width: 340; -fx-pref-height: 180;
+                                      -fx-effect: dropshadow(gaussian, rgba(0,0,0,0.08), 12, 0, 0, 3);">
+                        <VBox alignment="CENTER" spacing="10">
+                            <Label text="📋 View All Locations"
+                                   style="-fx-font-size: 18px; -fx-font-weight: bold; -fx-text-fill: #1e293b;" />
+                            <Label text="Browse and manage all available locations."
+                                   style="-fx-font-size: 13px; -fx-text-fill: #64748b;" />
+                        </VBox>
+                    </StackPane>
+
+                    <!-- ➕ Add Location Card  onMouseClicked="#handleAddLocation" -->
+                    <StackPane fx:id="addLocationCard"
+                              
+                               style="-fx-background-color: white; -fx-background-radius: 16;
+                                      -fx-cursor: hand;
+                                      -fx-pref-width: 340; -fx-pref-height: 180;
+                                      -fx-effect: dropshadow(gaussian, rgba(0,0,0,0.08), 12, 0, 0, 3);">
+                        <VBox alignment="CENTER" spacing="10">
+                            <Label text="➕ Add Location"
+                                   style="-fx-font-size: 18px; -fx-font-weight: bold; -fx-text-fill: #1e293b;" />
+                            <Label text="Add a new building, lab, or classroom."
+                                   style="-fx-font-size: 13px; -fx-text-fill: #64748b;" />
+                        </VBox>
+                    </StackPane>
+
+                </HBox>
+
+                <!-- === Row 2 === -->
+                <HBox alignment="CENTER" spacing="35">
+
+                    <!-- 🛠️ Update / Delete Location Card  onMouseClicked="#handleUpdateDeleteLocation" -->
+                    <StackPane fx:id="updateDeleteCard"
+                              
+                               style="-fx-background-color: white; -fx-background-radius: 16;
+                                      -fx-cursor: hand;
+                                      -fx-pref-width: 340; -fx-pref-height: 180;
+                                      -fx-effect: dropshadow(gaussian, rgba(0,0,0,0.08), 12, 0, 0, 3);">
+                        <VBox alignment="CENTER" spacing="10">
+                            <Label text="🛠️ Update / Remove"
+                                   style="-fx-font-size: 18px; -fx-font-weight: bold; -fx-text-fill: #1e293b;" />
+                            <Label text="Modify or remove existing locations."
+                                   style="-fx-font-size: 13px; -fx-text-fill: #64748b;" />
+                        </VBox>
+                    </StackPane>
+
+                    <!-- 📊 Reports Card  onMouseClicked="#handleReportsClick" -->
+                    <StackPane fx:id="reportsCard"
+                              
+                               style="-fx-background-color: white; -fx-background-radius: 16;
+                                      -fx-cursor: hand;
+                                      -fx-pref-width: 340; -fx-pref-height: 180;
+                                      -fx-effect: dropshadow(gaussian, rgba(0,0,0,0.08), 12, 0, 0, 3);">
+                        <VBox alignment="CENTER" spacing="10">
+                            <Label text="📊 Location Reports"
+                                   style="-fx-font-size: 18px; -fx-font-weight: bold; -fx-text-fill: #1e293b;" />
+                            <Label text="Generate reports on usage and locations."
+                                   style="-fx-font-size: 13px; -fx-text-fill: #64748b;" />
+                        </VBox>
+                    </StackPane>
+
+                </HBox>
+
+            </VBox>
+        </ScrollPane>
+    </center>
+
+</BorderPane>

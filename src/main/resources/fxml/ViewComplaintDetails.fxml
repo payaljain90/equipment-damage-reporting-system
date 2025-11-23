@@ -1,0 +1,98 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.scene.control.Button?>
+<?import javafx.scene.control.ComboBox?>
+<?import javafx.scene.control.Label?>
+<?import javafx.scene.control.TextArea?>
+<?import javafx.scene.control.TextField?>
+<?import javafx.scene.layout.AnchorPane?>
+<?import javafx.scene.layout.ColumnConstraints?>
+<?import javafx.scene.layout.GridPane?>
+<?import javafx.scene.layout.HBox?>
+<?import javafx.scene.layout.RowConstraints?>
+<?import javafx.scene.layout.VBox?>
+
+<AnchorPane prefHeight="700" prefWidth="900" style="-fx-background-color: #f8fafc; -fx-padding: 30;" xmlns="http://javafx.com/javafx/23.0.1"
+ xmlns:fx="http://javafx.com/fxml/1" fx:controller="org.equipment.controllers.ViewComplaintDetailsScreenController">
+
+    <VBox alignment="TOP_CENTER" spacing="20" AnchorPane.leftAnchor="0" AnchorPane.rightAnchor="0" AnchorPane.topAnchor="0">
+
+        <!-- ===== HEADING ===== -->
+        <Label style="-fx-font-size:28px; -fx-font-weight:bold; -fx-text-fill:#1e293b;" text="📝 Complaint Details" />
+
+        <!-- ===== CARD ===== -->
+        <VBox alignment="TOP_LEFT" maxWidth="600" spacing="15" style="-fx-background-color:#ffffff; -fx-padding:30; -fx-background-radius:15; -fx-effect: dropshadow(gaussian, rgba(0,0,0,0.1), 10,0,0,5);">
+
+            <GridPane hgap="20" vgap="15">
+                <!-- Complaint ID -->
+                <Label style="-fx-font-weight:bold;" text="Complaint ID:" GridPane.columnIndex="0" GridPane.rowIndex="0" />
+                <TextField fx:id="complaintIdField" disable="true" GridPane.columnIndex="1" GridPane.rowIndex="0" />
+
+                <!-- Equipment Name -->
+                <Label prefHeight="18.0" prefWidth="115.0" style="-fx-font-weight:bold;" text="Equipment Name:" GridPane.columnIndex="0" GridPane.rowIndex="1" />
+                <TextField fx:id="equipmentNameField" disable="true" GridPane.columnIndex="1" GridPane.rowIndex="1" />
+
+                <!-- Urgency -->
+                <Label style="-fx-font-weight:bold;" text="Urgency:" GridPane.columnIndex="0" GridPane.rowIndex="2" />
+                <TextField fx:id="urgencyField" disable="true" GridPane.columnIndex="1" GridPane.rowIndex="2" />
+
+                <!-- Department -->
+                <Label style="-fx-font-weight:bold;" text="Department:" GridPane.columnIndex="0" GridPane.rowIndex="3" />
+                <TextField fx:id="departmentField" disable="true" GridPane.columnIndex="1" GridPane.rowIndex="3" />
+
+                <!-- Location -->
+                <Label style="-fx-font-weight:bold;" text="Location:" GridPane.columnIndex="0" GridPane.rowIndex="4" />
+                <TextField fx:id="locationField" disable="true" GridPane.columnIndex="1" GridPane.rowIndex="4" />
+
+                <!-- Date -->
+                <Label style="-fx-font-weight:bold;" text="Date:" GridPane.columnIndex="0" GridPane.rowIndex="5" />
+                <TextField fx:id="dateField" disable="true" GridPane.columnIndex="1" GridPane.rowIndex="5" />
+
+                <!-- Submitted By -->
+                <Label style="-fx-font-weight:bold;" text="Submitted By:" GridPane.columnIndex="0" GridPane.rowIndex="6" />
+                <TextField fx:id="submittedByField" disable="true" GridPane.columnIndex="1" GridPane.rowIndex="6" />
+
+                <!-- User Feedback -->
+                <Label style="-fx-font-weight:bold;" text="User Feedback:" GridPane.columnIndex="0" GridPane.rowIndex="7" />
+                <TextField fx:id="userFeedbackField" disable="true" GridPane.columnIndex="1" GridPane.rowIndex="7" />
+
+                <!-- Feedback At -->
+                <Label style="-fx-font-weight:bold;" text="Feedback At:" GridPane.columnIndex="0" GridPane.rowIndex="8" />
+                <TextField fx:id="feedbackAtField" disable="true" GridPane.columnIndex="1" GridPane.rowIndex="8" />
+
+                <!-- Description -->
+                <Label style="-fx-font-weight:bold;" text="Description:" GridPane.columnIndex="0" GridPane.rowIndex="9" />
+                <TextArea fx:id="descriptionTextArea" editable="false" prefHeight="80.0" prefWidth="430.0" style="-fx-background-color:#f1f5f9; -fx-background-radius:8;" wrapText="true" GridPane.columnIndex="1" GridPane.rowIndex="9" />
+                
+                <!-- Status -->
+                <Label style="-fx-font-weight:bold;" text="Status:" GridPane.columnIndex="0" GridPane.rowIndex="10" />
+                <ComboBox fx:id="statusCombo" promptText="Select Status" style="-fx-pref-width:200;" GridPane.columnIndex="1" GridPane.rowIndex="10" />
+
+                <columnConstraints>
+                    <ColumnConstraints />
+                    <ColumnConstraints />
+                </columnConstraints>
+                <rowConstraints>
+                    <RowConstraints />
+                    <RowConstraints />
+                    <RowConstraints />
+                    <RowConstraints />
+                    <RowConstraints />
+                    <RowConstraints />
+                    <RowConstraints />
+                    <RowConstraints />
+                    <RowConstraints />
+                    <RowConstraints />
+                    <RowConstraints />
+                </rowConstraints>
+            </GridPane>
+
+            <!-- Buttons -->
+            <HBox alignment="CENTER_RIGHT" spacing="20" style="-fx-padding:20 0 0 0;">
+                <Button fx:id="updateStatusBtn" alignment="CENTER" style="-fx-background-color:#22c55e; -fx-text-fill:white; -fx-font-weight:bold; -fx-background-radius:8; -fx-pref-width:150;" text="Update Status" />
+                <Button fx:id="closeBtn" style="-fx-background-color:#ef4444; -fx-text-fill:white; -fx-font-weight:bold; -fx-background-radius:8; -fx-pref-width:100;" text="Close" />
+            </HBox>
+
+        </VBox>
+    </VBox>
+</AnchorPane>

@@ -1,0 +1,53 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.scene.control.*?>
+<?import javafx.scene.layout.*?>
+
+<AnchorPane prefHeight="730" prefWidth="1280" style="-fx-background-color: #f8fafc; -fx-padding: 40;" xmlns="http://javafx.com/javafx/23.0.1"
+ xmlns:fx="http://javafx.com/fxml/1" fx:controller="org.equipment.controllers.UpdateRemoveLocationScreenController">
+
+    <VBox alignment="TOP_CENTER" prefWidth="1200" spacing="25">
+
+        <!-- ===== HEADING ===== -->
+        <Label style="-fx-font-size: 28px; -fx-font-weight: bold; -fx-text-fill: #1e293b; -fx-padding: 40 0 15 0;" 
+               text="🛠️ Update / Remove Location" />
+
+        <!-- ===== SEARCH & FILTER BAR ===== -->
+        <HBox alignment="CENTER" spacing="15" style="-fx-padding: 10 0;">
+            <Label style="-fx-text-fill: #334155; -fx-font-size: 15px;" text="Search:" />
+            <TextField fx:id="searchField" promptText="Enter location name or department" 
+                       style="-fx-pref-width: 250; -fx-background-radius: 10; -fx-border-color: #cbd5e1; -fx-border-radius: 10; -fx-padding: 8 12; -fx-font-size: 14px;" />
+
+            <Label style="-fx-text-fill: #334155; -fx-font-size: 15px;" text="Department:" />
+            <ComboBox fx:id="departmentCombo" promptText="Select Department" 
+                      style="-fx-pref-width: 220; -fx-background-radius: 10; -fx-font-size: 14px;" />
+
+            <Button fx:id="applyFilterBtn" style="-fx-background-color: #1e293b; -fx-text-fill: white; -fx-background-radius: 10; -fx-padding: 8 18; -fx-font-size: 14px; -fx-cursor: hand;" text="Apply" />
+            <Button fx:id="resetFilterBtn" style="-fx-background-color: #e2e8f0; -fx-text-fill: #1e293b; -fx-background-radius: 10; -fx-padding: 8 18; -fx-font-size: 14px; -fx-cursor: hand;" text="Reset" />
+        </HBox>
+
+
+        <!-- ===== TABLE SECTION ===== -->
+<!-- ===== TABLE SECTION ===== -->
+<VBox spacing="15" alignment="CENTER">
+
+  
+           <TableView fx:id="locationTable" maxWidth="1017.0" minWidth="927" prefHeight="381.0" prefWidth="1017.0" style="-fx-background-color: white; -fx-background-radius: 12; -fx-border-color: #e2e8f0; -fx-border-radius: 12; -fx-font-size: 14px; -fx-table-cell-border-color: #f1f5f9; -fx-effect: dropshadow(three-pass-box, rgba(0,0,0,0.05), 8, 0, 0, 3);">
+                <columns>
+                    <TableColumn fx:id="colLocationId" prefWidth="202.4" sortable="true" text="Location ID" />
+                    <TableColumn fx:id="colDepartment" prefWidth="218.4" sortable="true" text="Department" />
+                    <TableColumn fx:id="colLocationName" prefWidth="260.8" sortable="true" text="Location Name" />
+                    <TableColumn fx:id="colStatus" prefWidth="129.60009765625" text="Status" />
+                    <TableColumn fx:id="colActions" prefWidth="266.39990234375" text="Actions" />
+                </columns>
+            </TableView>
+
+    <!-- ===== PAGINATION ===== -->
+    <Pagination fx:id="pagination" maxPageIndicatorCount="10" pageCount="1" 
+                style="-fx-background-color: transparent; -fx-padding: 10;" />
+
+</VBox>
+
+
+    </VBox>
+</AnchorPane>

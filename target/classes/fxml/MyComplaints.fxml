@@ -1,0 +1,73 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.scene.control.Button?>
+<?import javafx.scene.control.ComboBox?>
+<?import javafx.scene.control.Label?>
+<?import javafx.scene.control.Pagination?>
+<?import javafx.scene.control.TableColumn?>
+<?import javafx.scene.control.TableView?>
+<?import javafx.scene.control.TextField?>
+<?import javafx.scene.layout.HBox?>
+<?import javafx.scene.layout.VBox?>
+
+<VBox alignment="TOP_CENTER" prefHeight="830" prefWidth="1340" spacing="20"
+      style="-fx-padding: 60 30 20 30; -fx-background-color:#f3f4f6;"
+      xmlns="http://javafx.com/javafx/23.0.1"
+      xmlns:fx="http://javafx.com/fxml/1"
+      fx:controller="org.equipment.controllers.MyComplaintsScreenController">
+
+    <!-- Title -->
+    <Label text="📋 My Complaints"
+           style="-fx-font-size:28px; -fx-font-weight:bold; -fx-text-fill:#1e293b;" />
+
+    <!-- Filters & Search -->
+    <HBox alignment="CENTER" spacing="30">
+
+        <!-- Search by ID -->
+        <VBox alignment="CENTER" spacing="5">
+            <Label text="Search by Complaint ID" style="-fx-font-size:14px; -fx-text-fill:#1e293b;" />
+            <TextField fx:id="searchField" prefWidth="200" promptText="Enter Complaint ID" />
+        </VBox>
+
+        <!-- Filter by Status -->
+        <VBox alignment="CENTER" spacing="5">
+            <Label text="Filter by Status" style="-fx-font-size:14px; -fx-text-fill:#1e293b;" />
+            <ComboBox fx:id="statusFilter" prefWidth="180" promptText="Select Status" />
+        </VBox>
+
+        <!-- Filter by Category / Equipment Type -->
+        <VBox alignment="CENTER" spacing="5">
+            <Label text="Filter by Category" style="-fx-font-size:14px; -fx-text-fill:#1e293b;" />
+            <ComboBox fx:id="categoryFilter" prefWidth="180" promptText="Select Category" />
+        </VBox>
+
+        <!-- Reset Filters Button -->
+        <VBox alignment="CENTER">
+            <Button fx:id="resetFiltersBtn"
+                    text="Reset Filters"
+                    style="-fx-background-color:#ef4444; -fx-text-fill:white; -fx-background-radius:8; -fx-font-weight:bold;" />
+        </VBox>
+    </HBox>
+
+    <!-- Table Container -->
+    <VBox spacing="10"
+          style="-fx-background-color:#ffffff; -fx-padding:20; -fx-background-radius:15;
+                 -fx-effect: dropshadow(gaussian, #00000014, 10,0,0,4);">
+
+        <TableView fx:id="complaintsTable" prefHeight="600" prefWidth="1280" style="-fx-font-size:14px;">
+            <columns>
+                <TableColumn fx:id="colID" prefWidth="163.2" text="Complaint ID" />
+                <TableColumn fx:id="colDate" prefWidth="110" text="Date" />
+                <TableColumn fx:id="colEquipment" prefWidth="140.8" text="Equipment" />
+                <TableColumn fx:id="colDescription" prefWidth="150" text="Description" />
+                <TableColumn fx:id="colLocation" prefWidth="156" text="Location" />
+                <TableColumn fx:id="colUrgency" prefWidth="100" text="Urgency" />
+                <TableColumn fx:id="colStatus" prefWidth="150" text="Status" />
+                <TableColumn fx:id="colActions" prefWidth="230" text="Actions" />
+            </columns>
+        </TableView>
+
+        <!-- Pagination -->
+        <Pagination fx:id="pagination" maxPageIndicatorCount="7" pageCount="1" />
+    </VBox>
+</VBox>
